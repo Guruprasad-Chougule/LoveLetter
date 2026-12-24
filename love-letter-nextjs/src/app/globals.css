@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: #020104;
+  color: #f4eef8;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.studio-shell {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: row;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #180c24 0%, #050209 70%, #020104 100%);
+  overflow: hidden;
+}
+
+.canvas-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+
+.canvas-stack.is-transitioning {
+  opacity: 0.92;
+}
+
+.view-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.lang-column {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  pointer-events: none;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(11, 7, 19, 0.84);
+  border: 1px solid rgba(255, 178, 218, 0.36);
+  color: #ffe9f4;
+  font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.lang-column.visible {
+  opacity: 1;
+}
+
+.toast {
+  position: fixed;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  pointer-events: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(45, 16, 40, 0.94);
+  border: 1px solid rgba(255, 130, 165, 0.65);
+  color: #ffe2e8;
+  font-size: 12px;
+}
+
+.panel {
+  width: 288px;
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto;
+  background: #0c0913;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+.panel.collapsed {
+  width: 0;
+  padding: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-left: 0;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.panel-sub {
+  font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #b4a7c6;
+}
+
+.card {
+  background: #14101f;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #bbaed0;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+.btn,
+.select {
+  flex: 1;
+  font: 600 11.5px Inter, system-ui, sans-serif;
+  color: #f5effa;
+  background: #221931;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 7px 9px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.btn:hover,
+.select:hover {
+  background: #2f2344;
+  border-color: rgba(255, 178, 218, 0.35);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #d62d72, #8e24aa);
+  border-color: rgba(255, 175, 215, 0.45);
+}
+
+.btn.active {
+  background: #77225a;
+  border-color: #f492bd;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.slider-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #dcd3e8;
+}
+
+.slider-top span:last-child {
+  font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #ff9fd0;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #f472b6;
+  cursor: pointer;
+}
+
+.reopen-btn {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 40;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(22, 16, 34, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font: 600 12px Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  .studio-shell {
+    flex-direction: column;
+  }
+  .panel {
+    width: 100%;
+    height: 44dvh;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .panel.collapsed {
+    height: 0;
+    width: 100%;
+    border-top: 0;
+  }
+}
